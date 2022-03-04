@@ -1,1 +1,19 @@
 Welcome to the deep-atlas wiki!
+
+The currently ongoing investigation is taking place in the notebook `deep_atlas_for_fixed_atlas_registration.ipynb`,
+where I am trying to adapt the Deep Atlas methodology to work with a fixed atlas.
+
+We want to do pairwise image registration while training, while the output product we are going to use is for fixed-atlas registration. The approach is to run our registrations _through_ the fixed atlas. We are currently working on modifying the deep atlas notebook to achieve this.
+
+Roadmap:
+
+- [x] Create downloader for SRI24 atlas and segmentation
+- [x] Refactor a little to abstract the `reg_net` forward process, making it a pytorch module that uses a given fixed atlas as an intermediary for the pairwise registrations. Two images go in, the plain forward of `reg_net_base` is used twice. The output warping is the composite of the two warps.
+- [x] Add loss terms based on [redacted].
+- [ ] Create pairwise affine registration model. Train it on affine-augmented OASIS-1 data, but also throw in the sri24 atlas into training, sampling equally between SRI24 and OASIS during training.
+- [ ] At the beginning of our modded deepatlas, when we load the SRI24 atlas we manually zoom-crop it so that the brain roughly fills the image space. Call this manually produced image "atlas" and call the original sri24 image "sri24". Keep the transformation and its inverse, so we can go back and forth between "atlas" and "sri24"
+- [ ] Add the affine registration step to the beginning of our modded deepatlas pipeline, where the RegNet forward function affine-registers everything to "atlas" first. Train and hopefully have that work well.
+- [ ] After all training steps, create a sri24 register-er, which does the following: It uses `reg_net_base` to get `u`, warps the image via `u` to register it to "atlas", and then applies the atlas-to-sri24 transform to give us the image registered to the sri24 atlas.
+- [ ] Add performance metrics related to how well-aligned images are in SRI24 space.
+- [ ] Train on OASIS and record the performance metrics. Get the same metrics for ANTS-based registration.
+- [ ] Turn the modified tutorial notebook into a script. There should be commands for training and commands for inference.
