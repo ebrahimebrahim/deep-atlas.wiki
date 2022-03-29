@@ -19,7 +19,7 @@ Possible causes:
 
 **Continued Roadmap**:
 - [ ] Create pairwise affine registration model. Train it on affine-augmented OASIS-1 data, but also throw in the sri24 atlas into training, sampling equally between SRI24 and OASIS during training.
-- [ ] At the beginning of our modded deepatlas, when we load the SRI24 atlas we manually zoom-crop it so that the brain roughly fills the image space. Call this manually produced image "atlas" and call the original sri24 image "sri24". Keep the transformation and its inverse, so we can go back and forth between "atlas" and "sri24"
+- [x] At the beginning of our modded deepatlas, when we load the SRI24 atlas we manually zoom-crop it so that the brain roughly fills the image space. Call this manually produced image "atlas" and call the original sri24 image "sri24". Keep the transformation and its inverse, so we can go back and forth between "atlas" and "sri24"
 - [ ] Add the affine registration step to the beginning of our modded deepatlas pipeline, where the RegNet forward function affine-registers everything to "atlas" first. Train and hopefully have that work well.
 - [ ] After all training steps, create a sri24 register-er, which does the following: It uses `reg_net_base` to get `u`, warps the image via `u` to register it to "atlas", and then applies the atlas-to-sri24 transform to give us the image registered to the sri24 atlas.
 - [ ] Add performance metrics related to how well-aligned images are in SRI24 space.
